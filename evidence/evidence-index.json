@@ -1,0 +1,1440 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-20T10:30:00Z",
+  "generated_for_release": "0.1.0",
+  "language_pair": "en/zh-CN",
+  "independence_notice": "Independent research; not affiliated with or endorsed by OpenAI.",
+  "source_baseline": {
+    "canonical_private_corpus": "Original research workspace, represented by relative paths only",
+    "canonical_git_mirror": "Private EvolveTask Git mirror at main",
+    "git": {
+      "branch": "main",
+      "commit": "179cacd1178d28da6acf9b07e90db9c2fd369f5f",
+      "remote_head": "179cacd1178d28da6acf9b07e90db9c2fd369f5f",
+      "commits": 22,
+      "tracked_files": 113,
+      "working_tree_clean": true,
+      "visibility_at_audit": "private",
+      "retention": "reference_only_not_mirrored_into_public_repository",
+      "tracked_file_list_sha256": "21e3ab43cb87a3c23ca7462e2379dead891f3cdc60acc68bbe102d4c3acbf006"
+    },
+    "generated_protocol_dumps_excluded": {
+      "directories": 2,
+      "files": 1451
+    },
+    "root_workspace_corpus": {
+      "files": 150
+    },
+    "inventory_capture_note": "Private mutable runtime files under data/ are hashed only at this capture. Later WorkStore activity may change those private bytes; the checked-in public index remains a historical snapshot and normal repository validation never regenerates it.",
+    "current_verification": {
+      "verified_at": "2026-12-20T10:05:00Z",
+      "environment": "Windows x64; Node.js v26.14.0; offline local tests only",
+      "command": "npm test",
+      "total": 109,
+      "passed": 109,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 8726.3878,
+      "focused_command": "npm run test:s3b",
+      "focused_total": 88,
+      "focused_passed": 88,
+      "focused_failed": 0,
+      "focused_skipped": 0,
+      "focused_duration_ms": 6107.2001,
+      "symlink_subassertion_note": "Environment lacks symlink privilege (EPERM); the enclosing test still passes and Node reports skipped=0.",
+      "real_model_requests": 0,
+      "git_clean_after_tests": true
+    },
+    "quantitative_limit": "No original model bill, invoice, real request input/cache/output token record, cache-hit rate, or real long-horizon A/B experiment exists in the audited corpus."
+  },
+  "evidence_status_legend": {
+    "OBSERVED": "Directly observed in a preserved artifact or command output.",
+    "EVIDENCED": "Supported by a preserved technical artifact, test, or source reference.",
+    "DESIGN_ONLY": "Specified but not implemented or run.",
+    "SOURCE_VERIFIED": "Verified against the pinned source tree; not runtime-verified.",
+    "UNIT_TESTED": "Passed component tests against local inputs/fakes.",
+    "SMOKE_TESTED": "Local fixture components ran and cleaned up; not host-level proof.",
+    "RUNTIME_VERIFIED": "Observed at runtime on the stated platform and scope.",
+    "UNVERIFIED": "Insufficient direct evidence.",
+    "BLOCKED_BY_PRECONDITION": "A required authority, implementation, or runtime fact is missing."
+  },
+  "publish_disposition_legend": {
+    "sanitized_summary_only": "Original artifact remains private; only a newly written, sanitized summary may be public.",
+    "reference_only": "Original artifact remains private; cite identifiers and hashes only.",
+    "sanitized_derivative_only": "A newly derived aggregate may be public after review; raw artifact remains private.",
+    "private_reference_only": "Private provenance reference; not redistributed in the public repository.",
+    "private_excluded": "Must not be published or embedded."
+  },
+  "records": [
+    {
+      "id": "EV-001",
+      "title": "V0.1 prototype asset audit / V0.1 原型资产审计",
+      "source_path": "audits/01_现有原型资产审计.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "source_audit",
+      "source_sha256": "500f5ac77bb3ae59db766d3d9a00751c91367f171a0a628ea890bf49b508226f",
+      "size_bytes": 13668,
+      "summary": "V0.1 external WorkStore/MCP prototype implemented and tested; no Core-native two-context capability.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local paths; raw body excluded.",
+      "unresolved": "WorkStore only; no model-request observation."
+    },
+    {
+      "id": "EV-002",
+      "title": "Initial Codex Core black-box audit / Codex Core 初始黑盒审计",
+      "source_path": "audits/02_Codex_Core源码与调用链审计.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "source_audit",
+      "source_sha256": "6e12fed8704cde26fde4d1993eda3d7648a9ca79e22fec6ba5e06b8a4f87be21",
+      "size_bytes": 18249,
+      "summary": "Public protocol and binary observations; source-level patch points were not yet proven.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local paths, binary fingerprints and environment details.",
+      "unresolved": "Superseded in part by EV-003/EV-004."
+    },
+    {
+      "id": "EV-003",
+      "title": "Matched Core source acquisition / 匹配源码获取与版本核对",
+      "source_path": "audits/02A_Codex_Core匹配源码获取与版本核对.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "source_audit",
+      "source_sha256": "256268895c9786887f3a6d0ab12e36a4d8d27cc41834d9e97f41d4eaccdd09ec",
+      "size_bytes": 14598,
+      "summary": "Pinned upstream commit ad9d659a8491fc5169a00dcf7b7e6ca8a87adf69 at tag rust-v0.171.0-alpha.13.2.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local build environment and host path details.",
+      "unresolved": "Binary-to-source equivalence remains UNVERIFIED; build not run."
+    },
+    {
+      "id": "EV-004",
+      "title": "Source-level Core call-chain audit / Core 源码级调用链审计",
+      "source_path": "audits/03_Codex_Core双上下文源码级调用链审计.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "source_audit",
+      "source_sha256": "1d224696591a702d14d44dc1e171bdacb6410189668eb1ee33da8528420da231",
+      "size_bytes": 30431,
+      "summary": "Confirms request, compaction, rollout, resume and token-estimation paths at the pinned source.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local paths; upstream source is referenced, not redistributed.",
+      "unresolved": "No exact per-region tokenizer, provider cache attribution or runtime patch verification."
+    },
+    {
+      "id": "EV-005",
+      "title": "Early two-context minimal patch design / 早期双上下文最小补丁设计",
+      "source_path": "audits/04_EvolveTask双上下文最小Core补丁设计.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "design",
+      "source_sha256": "50880f77f95daf2d47ce52a44d56e2d754a5b22316e2a49dcba29c212f8ff5ff",
+      "size_bytes": 55359,
+      "summary": "Historical design record; not implemented.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local paths and superseded terminology.",
+      "unresolved": "Superseded by V0.3.1/V0.4 terminology."
+    },
+    {
+      "id": "EV-006",
+      "title": "Four-layer context and result sedimentation report / 四层上下文与成果沉淀补充报告",
+      "source_path": "audits/05_EvolveTask四层上下文与成果沉淀架构补充报告.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "design",
+      "source_sha256": "b4a0f6bf74bd6a75e0b76219b3bbdab001831fb69bfe4ada94dfbf17b74b2a48",
+      "size_bytes": 38001,
+      "summary": "Historical design record; later corrected to three layers and three spaces.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Historical candidate terminology may confuse readers if copied verbatim.",
+      "unresolved": "Superseded by V0.3.1 formal baseline."
+    },
+    {
+      "id": "EV-007",
+      "title": "V0.4 architecture draft delivery report / V0.4 架构草案交付报告",
+      "source_path": "audits/06_EvolveTask_V0.4架构草案交付报告.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "design",
+      "source_sha256": "7ac322c353df926837ae96afc1f04252bd8e13c65ff526d0a9334daf9230f748",
+      "size_bytes": 11011,
+      "summary": "Defines Frozen Base + Elastic Execution and records open decisions.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local repository and participant details.",
+      "unresolved": "No Core change, bill, cache or quality experiment was run."
+    },
+    {
+      "id": "EV-008",
+      "title": "Native compatibility and plugin enhancement audit / 原生兼容与插件增强审计",
+      "source_path": "audits/07_EvolveTask_V0.4_原生兼容与插件增强模式审计.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "source_audit",
+      "source_sha256": "539e185eec1ec78fc6bfc6dcf3281458586275209f18d6b4cdaf41f688ea0abb",
+      "size_bytes": 19335,
+      "summary": "Documents extension surface and limits of plugins, hooks, MCP and additionalContext.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains environment and source-path details.",
+      "unresolved": "Native/Enhanced isolation runtime is UNVERIFIED."
+    },
+    {
+      "id": "EV-009",
+      "title": "Native config isolation and plugin lifecycle audit / 原生配置隔离与插件生命周期审计",
+      "source_path": "audits/08_EvolveTask_V0.4_原生配置隔离与插件生命周期审计.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "source_audit",
+      "source_sha256": "1b4892aa4c4423d9e25d2049d3d8a5ac047bc37f84fb265735fbad4febb950d2",
+      "size_bytes": 43878,
+      "summary": "Distinguishes plugin installation, enablement and Task mode; recommends baseline/overlay ownership.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local configuration and host observations.",
+      "unresolved": "Isolation experiment and EnhancementOverlay implementation absent."
+    },
+    {
+      "id": "EV-010",
+      "title": "S3-A isolation experiment preparation / S3-A 隔离实验准备",
+      "source_path": "audits/09_EvolveTask_V0.4_S3-A_Native与Enhanced隔离实验准备报告.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "experiment_design",
+      "source_sha256": "d704eb0f90c2be4aabaa312d55bab133c9e7c6d8a7b615f026e43879afa64e98",
+      "size_bytes": 61962,
+      "summary": "Read-only baseline and A-G scenario definitions; no scenario executed.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains private environment inventory and absolute paths.",
+      "unresolved": "All A-G runs not executed; G BLOCKED_BY_PRECONDITION."
+    },
+    {
+      "id": "EV-011",
+      "title": "S3-B executor preparation and smoke test / S3-B 执行器准备与冒烟测试",
+      "source_path": "audits/10_EvolveTask_V0.4_S3-B_实验执行器准备与冒烟测试报告.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "test_report",
+      "source_sha256": "486c5b2783e12876cf88e207d15ad1f7b16364bb6ad513fb530d681d3d11c8ef",
+      "size_bytes": 38546,
+      "summary": "Local executor, plan, preflight and denial checks; historical 29/29 and 50/50 test logs.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains host paths and private environment details.",
+      "unresolved": "No real Codex host or model request."
+    },
+    {
+      "id": "EV-012",
+      "title": "V0.5 minimally invasive Core strategy / V0.5 最小破坏式 Core 策略",
+      "source_path": "audits/11_EvolveTask_V0.5_最小破坏式Core增量补丁实施策略研究报告.md",
+      "formed_at": "2026-12-20",
+      "evidence_type": "research_report",
+      "source_sha256": "eddbcedb2c02c2291ce2a84d94dbdf095229f9b310a419849dad0b2550a83aba",
+      "size_bytes": 95175,
+      "summary": "Maps source-verified gaps to candidate patches; all patches DESIGN_ONLY.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local paths and private source workspace references.",
+      "unresolved": "Build environment absent; real token/cache and POC behavior UNVERIFIED."
+    },
+    {
+      "id": "EV-013",
+      "title": "V0.5.1 review closure / V0.5.1 审查闭环与实施前置补充",
+      "source_path": "audits/12_EvolveTask_V0.5.1_审查意见闭环与实施前置补充.md",
+      "formed_at": "2026-12-20",
+      "evidence_type": "research_report",
+      "source_sha256": "a03f94406af16999cbefc45e1681517719f1d00b320c0ff5f8b178caedf7bfc2",
+      "size_bytes": 125902,
+      "summary": "Defines strict ownership, scope guard, and compaction checkpoint consistency requirements.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local environment details and source excerpts.",
+      "unresolved": "EVT-P01-R02 remain design-only; the prior round did not have WorkStore tools."
+    },
+    {
+      "id": "EV-014",
+      "title": "EVT-PRE-01 S3-B safety repair / EVT-PRE-01 S3-B 安全前置修复",
+      "source_path": "audits/13_EvolveTask_EVT-PRE-01_S3-B实验执行器安全前置修复报告.md",
+      "formed_at": "2026-12-20",
+      "evidence_type": "test_report",
+      "source_sha256": "e16602801f1ffb592b5aa15c460e33dc2704f534f71d369fb8890df7b64db904",
+      "size_bytes": 30419,
+      "summary": "Windows Job Object, StageJournal recovery, owned-root and mock-provider safety work; current 88/88 and 109/109 reported and independently rerun for this release.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains host paths and local test details.",
+      "unresolved": "POSIX runtime, host loading and real execution remain unverified; no model cost data."
+    },
+    {
+      "id": "EV-015",
+      "title": "Formal architecture baseline V0.3.1 / 正式架构基线 V0.3.1",
+      "source_path": "docs/architecture/README.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "architecture_design",
+      "source_sha256": "5507b55dcc1926648b432b456911b6f51b1db1a746a46cc41e35533e14e90c72",
+      "size_bytes": 7843,
+      "summary": "Three architecture layers and three runtime context spaces, kept orthogonal.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Design baseline, not runtime implementation evidence.",
+      "unresolved": "Core integration not implemented."
+    },
+    {
+      "id": "EV-016",
+      "title": "Frozen Base + Elastic Execution draft / 冻结基座与弹性执行草案",
+      "source_path": "docs/architecture/DRAFT_V0.4_FROZEN_BASE_ELASTIC_EXECUTION.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "architecture_design",
+      "source_sha256": "177f2f94733d7c8636afce03e2ad193adef4cf8d062c6e9df72d6b71a055e7a9",
+      "size_bytes": 52387,
+      "summary": "Candidate lifecycle and capacity model; explicitly states no real A/B bill or cache results.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local path and environment notes.",
+      "unresolved": "Thresholds, cache effect, quality and durability remain UNVERIFIED."
+    },
+    {
+      "id": "EV-017",
+      "title": "Execution compaction and recovery protocol / 执行区压缩与恢复协议",
+      "source_path": "docs/architecture/EXECUTION_COMPACTION_RECOVERY.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "architecture_design",
+      "source_sha256": "5ee441eb1d8cc5485954242563df949b3c3b018a402017f955b2b4c3d3944a6d",
+      "size_bytes": 7620,
+      "summary": "Checkpoint, validation, fail-closed and rebuild protocol.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Protocol is not an implemented runtime feature.",
+      "unresolved": "Requires Core/engine integration and fault-injection evidence."
+    },
+    {
+      "id": "EV-018",
+      "title": "Native compatibility and plugin enhancement supplement / 原生兼容与插件增强补充",
+      "source_path": "docs/architecture/NATIVE_COMPATIBILITY_PLUGIN_ENHANCEMENT.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "architecture_design",
+      "source_sha256": "6d643794640f63ee6d8f8465e5b661babe1619735248651a77936255d0eaf76a",
+      "size_bytes": 58777,
+      "summary": "Capability negotiation, mode binding and overlay design.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains local workspace path and extensive provisional design.",
+      "unresolved": "No runtime enforcement or isolation proof."
+    },
+    {
+      "id": "EV-019",
+      "title": "WorkStore compatibility and minimal adaptation audit / WorkStore 兼容性与最小适配审计",
+      "source_path": "docs/architecture/AUDIT_COMPATIBILITY.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "architecture_audit",
+      "source_sha256": "e12c3bd317fcb22e413c8e5d6b583e6874797162d899eb6bf34b6e13e24a6c02",
+      "size_bytes": 14916,
+      "summary": "Maps WorkStore objects to task lifecycle and identifies evidence/state requirements.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Design/audit record; no redistribution of source code.",
+      "unresolved": "Cross-store atomicity and model-visible delivery remain unverified."
+    },
+    {
+      "id": "EV-020",
+      "title": "Architecture evolution summary / 架构演进总结",
+      "source_path": "docs/architecture/V0.4_DESIGN_EVOLUTION.md",
+      "formed_at": "2026-12-19",
+      "evidence_type": "design_history",
+      "source_sha256": "6d1d79f7a989e6f45cd6d6095dfde8c5bfc92e581382c0cc9b560bac60584229",
+      "size_bytes": 11791,
+      "summary": "Explains how earlier proposals converged on Frozen Base + Elastic Execution.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Historical narrative; superseded alternatives retained for provenance only.",
+      "unresolved": "No empirical validation."
+    },
+    {
+      "id": "EV-021",
+      "title": "Acceptance experiment v01 summary / 验收实验 v01 汇总",
+      "source_path": "evidence/experiment/2026-12-19-v01/result-summary.json",
+      "formed_at": "2026-12-19",
+      "evidence_type": "experiment_summary",
+      "source_sha256": "778f9165f88d276910cd235df97637dddfdecdc2e849147a1363cd3c03901c3e",
+      "size_bytes": 875,
+      "summary": "FAILED assertion: actual undefined versus expected IN_PROGRESS; retained as historical failure.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Original logs/DB and local paths excluded.",
+      "unresolved": "Harness assertion defect; not evidence of WorkStore semantic pass."
+    },
+    {
+      "id": "EV-022",
+      "title": "Acceptance experiment v01b summary / 验收实验 v01b 汇总",
+      "source_path": "evidence/experiment/2026-12-19-v01b/result-summary.json",
+      "formed_at": "2026-12-19",
+      "evidence_type": "experiment_summary",
+      "source_sha256": "afe43787df871f7740cf82fd639d5c3e64d17e44381e6e910265c286068cfbf9",
+      "size_bytes": 2278,
+      "summary": "PASSED two-round protocol in one MCP process; token_count null; proxy 6006 UTF-8 bytes.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains PID, task IDs and hashes; publish only sanitized aggregates.",
+      "unresolved": "No model request or desktop-thread observation."
+    },
+    {
+      "id": "EV-023",
+      "title": "Acceptance experiment v01c summary / 验收实验 v01c 汇总",
+      "source_path": "evidence/experiment/2026-12-19-v01c/result-summary.json",
+      "formed_at": "2026-12-19",
+      "evidence_type": "experiment_summary",
+      "source_sha256": "6a4bffe5faab7a55be1754834d8b1223a9d453280053b223f29dd4250a1c9542",
+      "size_bytes": 2277,
+      "summary": "PASSED two-round protocol; initial 6006 UTF-8 bytes, expanded round2 7517 bytes; token_count null.",
+      "publish_disposition": "sanitized_summary_only",
+      "exclusion_note": "Contains PID, task IDs and hashes; raw WorkStore and traces excluded.",
+      "unresolved": "Proxy units are not model tokens and cannot support billing claims."
+    },
+    {
+      "id": "EV-024",
+      "title": "Historical V0.1 test log / 历史 V0.1 测试日志",
+      "source_path": "evidence/test-run-v0.1.txt",
+      "formed_at": "2026-12-19",
+      "evidence_type": "test_log",
+      "source_sha256": "058c77d69ae141ff89368c2248e315cee077df0f3277f0d8f0b8f9ab4c008df3",
+      "size_bytes": 2310,
+      "summary": "21 tests passed, 0 failed, framework skipped 0; symlink sub-assertion limitation EPERM.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Full log is provenance; public summary uses sanitized aggregate.",
+      "unresolved": "Historical snapshot only."
+    },
+    {
+      "id": "EV-025",
+      "title": "Historical S3-B full test log / 历史 S3-B 全量测试日志",
+      "source_path": "audits/evidence/s3-b-test-results.log",
+      "formed_at": "2026-12-19",
+      "evidence_type": "test_log",
+      "source_sha256": "500b3b307c3e93b2cdc77904c4e6023550e8edbe2afeb25dd87d45f789922861",
+      "size_bytes": 5019,
+      "summary": "50 tests passed, 0 failed, framework skipped 0.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local names and detailed runtime trace.",
+      "unresolved": "Superseded by EV-014/current rerun for final state, retained as history."
+    },
+    {
+      "id": "EV-026",
+      "title": "Historical S3-B focused test log / 历史 S3-B 定向测试日志",
+      "source_path": "audits/evidence/s3-b-unit-test-results.log",
+      "formed_at": "2026-12-19",
+      "evidence_type": "test_log",
+      "source_sha256": "f209df06280cf73be6f1ade7589cbb9ca5dd9112e12f508d8943e1929bedb9cb",
+      "size_bytes": 2862,
+      "summary": "29 S3-B tests passed, 0 failed, framework skipped 0.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local names and detailed runtime trace.",
+      "unresolved": "Superseded by current 88-test focused suite; retained as history."
+    },
+    {
+      "id": "EV-027",
+      "title": "V0.2 audit manifest / V0.2 审计清单",
+      "source_path": "audits/audit-manifest-v0.2.json",
+      "formed_at": "2026-12-19",
+      "evidence_type": "manifest",
+      "source_sha256": "367196d3f84cf0fa299840d431c99496e6542fc648209cdd1e0ff6cc52a1659e",
+      "size_bytes": 3693,
+      "summary": "13/14 Git-anchored entries verified; source-clone.log is ignored/untracked and verified only on disk.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains absolute local paths.",
+      "unresolved": "PARTIALLY_VERIFIED due Git tracking gap."
+    },
+    {
+      "id": "EV-028",
+      "title": "V0.3.1 audit manifest / V0.3.1 审计清单",
+      "source_path": "audits/audit-manifest-v0.3.1.json",
+      "formed_at": "2026-12-19",
+      "evidence_type": "manifest",
+      "source_sha256": "ffed815370d6eb5f9a29d2fb3ffb21475f9115951f90948e47178cb666613125",
+      "size_bytes": 3750,
+      "summary": "16/16 files match the anchored commit.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local paths.",
+      "unresolved": "No runtime Core evidence."
+    },
+    {
+      "id": "EV-029",
+      "title": "V0.4 draft audit manifest / V0.4 草案审计清单",
+      "source_path": "audits/audit-manifest-v0.4-draft.json",
+      "formed_at": "2026-12-19",
+      "evidence_type": "manifest",
+      "source_sha256": "d0d21fcc4a04836979703597d449f226ab3288dbf395d3c5de5dbb51b1582b96",
+      "size_bytes": 2872,
+      "summary": "12/12 files match the anchored commit.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local paths.",
+      "unresolved": "Design artifacts only."
+    },
+    {
+      "id": "EV-030",
+      "title": "V0.4 plugin enhancement manifest / V0.4 插件增强清单",
+      "source_path": "audits/audit-manifest-v0.4-plugin-enhancement.json",
+      "formed_at": "2026-12-19",
+      "evidence_type": "manifest",
+      "source_sha256": "08bd65fb61bb45232ae98ef0a5189cd8561ddc4da0457b3260c9d05afe2aeda9",
+      "size_bytes": 3233,
+      "summary": "12/12 files match the anchored commit.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local paths.",
+      "unresolved": "Design/source-audit artifacts only."
+    },
+    {
+      "id": "EV-031",
+      "title": "V0.4 S2 manifest / V0.4 S2 清单",
+      "source_path": "audits/audit-manifest-v0.4-s2.json",
+      "formed_at": "2026-12-19",
+      "evidence_type": "manifest",
+      "source_sha256": "25ca1e13a75a1eae74f0dd13f936acc7f478c5af7c91c405dbee6dc629c26bb4",
+      "size_bytes": 4341,
+      "summary": "16/16 files match the anchored commit.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local paths.",
+      "unresolved": "Audit artifacts only."
+    },
+    {
+      "id": "EV-032",
+      "title": "V0.4 S3-A manifest / V0.4 S3-A 清单",
+      "source_path": "audits/audit-manifest-v0.4-s3a.json",
+      "formed_at": "2026-12-19",
+      "evidence_type": "manifest",
+      "source_sha256": "c3418a13fe2aa41b232dfd225555bcc2b2b9a5d4b71f9a23ff6be8dc9a245888",
+      "size_bytes": 4873,
+      "summary": "16/16 files match the anchored commit.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local environment details.",
+      "unresolved": "Preparation artifacts only."
+    },
+    {
+      "id": "EV-033",
+      "title": "V0.4 S3-B manifest / V0.4 S3-B 清单",
+      "source_path": "audits/audit-manifest-v0.4-s3b.json",
+      "formed_at": "2026-12-19",
+      "evidence_type": "manifest",
+      "source_sha256": "5dc5f7055557d7323e305af9d0d1edde262d7f0edfb7a6e0dfb386eacb076fb6",
+      "size_bytes": 15900,
+      "summary": "35/35 files match the anchored commit.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local paths and environment data.",
+      "unresolved": "Historical baseline; later EVT-PRE-01 changes tracked separately."
+    },
+    {
+      "id": "EV-034",
+      "title": "V0.5 manifest / V0.5 清单",
+      "source_path": "audits/audit-manifest-v0.5.json",
+      "formed_at": "2026-12-20",
+      "evidence_type": "manifest",
+      "source_sha256": "3b63b33ccf18848660fd9988807bb387d7ced3ee48719aa0e8c7ac6e3db69b5f",
+      "size_bytes": 11173,
+      "summary": "20/20 files match the anchored commit.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local paths and source hashes.",
+      "unresolved": "Design artifacts only."
+    },
+    {
+      "id": "EV-035",
+      "title": "V0.5.1 manifest / V0.5.1 清单",
+      "source_path": "audits/audit-manifest-v0.5.1.json",
+      "formed_at": "2026-12-20",
+      "evidence_type": "manifest",
+      "source_sha256": "4ae38c2db3e97e4dd358c839cba5f5455a6630278b6f3af884a2b9ecc0cb4595",
+      "size_bytes": 10512,
+      "summary": "13/13 files match the anchored commit.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local paths and source hashes.",
+      "unresolved": "Design artifacts only."
+    },
+    {
+      "id": "EV-036",
+      "title": "EVT-PRE-01 manifest / EVT-PRE-01 清单",
+      "source_path": "audits/audit-manifest-evt-pre-01.json",
+      "formed_at": "2026-12-20",
+      "evidence_type": "manifest",
+      "source_sha256": "9367327223b5ad3364f001b61d379f4fe69fb87ccc34292564ebc3ce8de6ae95",
+      "size_bytes": 11285,
+      "summary": "17/17 files match the anchored commit; the manifest records a historical pre-commit working-tree state.",
+      "publish_disposition": "reference_only",
+      "exclusion_note": "Contains local paths and detailed artifact metadata.",
+      "unresolved": "Current HEAD supersedes the manifest delivery_state field."
+    }
+  ],
+  "root_corpus_inventory": [
+    {
+      "path": ".agents/skills/evolvetask/SKILL.md",
+      "size_bytes": 2198,
+      "sha256": "058403c3aaa88c49ada5a97a48181b927e06d235932638bbbaf4debd72a20c30",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 4172,
+      "sha256": "8dd95f1b545ea91bfa8cb2daf022ed25bf21b1ad1f2d8ef4ddd7f8cda3d32417",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 3458,
+      "sha256": "c5045c5a8db1342bfa7453e808e420bace9801ca637dffe6f04fc2166932f7dc",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/01_现有原型资产审计.md",
+      "size_bytes": 13668,
+      "sha256": "500f5ac77bb3ae59db766d3d9a00751c91367f171a0a628ea890bf49b508226f",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/02A_Codex_Core匹配源码获取与版本核对.md",
+      "size_bytes": 14598,
+      "sha256": "256268895c9786887f3a6d0ab12e36a4d8d27cc41834d9e97f41d4eaccdd09ec",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/02_Codex_Core源码与调用链审计.md",
+      "size_bytes": 18249,
+      "sha256": "6e12fed8704cde26fde4d1993eda3d7648a9ca79e22fec6ba5e06b8a4f87be21",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/03_Codex_Core双上下文源码级调用链审计.md",
+      "size_bytes": 30431,
+      "sha256": "1d224696591a702d14d44dc1e171bdacb6410189668eb1ee33da8528420da231",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/04_EvolveTask双上下文最小Core补丁设计.md",
+      "size_bytes": 55359,
+      "sha256": "50880f77f95daf2d47ce52a44d56e2d754a5b22316e2a49dcba29c212f8ff5ff",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/05_EvolveTask四层上下文与成果沉淀架构补充报告.md",
+      "size_bytes": 38001,
+      "sha256": "b4a0f6bf74bd6a75e0b76219b3bbdab001831fb69bfe4ada94dfbf17b74b2a48",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/06_EvolveTask_V0.4架构草案交付报告.md",
+      "size_bytes": 11011,
+      "sha256": "7ac322c353df926837ae96afc1f04252bd8e13c65ff526d0a9334daf9230f748",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/07_EvolveTask_V0.4_原生兼容与插件增强模式审计.md",
+      "size_bytes": 19335,
+      "sha256": "539e185eec1ec78fc6bfc6dcf3281458586275209f18d6b4cdaf41f688ea0abb",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/08_EvolveTask_V0.4_原生配置隔离与插件生命周期审计.md",
+      "size_bytes": 43878,
+      "sha256": "1b4892aa4c4423d9e25d2049d3d8a5ac047bc37f84fb265735fbad4febb950d2",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/09_EvolveTask_V0.4_S3-A_Native与Enhanced隔离实验准备报告.md",
+      "size_bytes": 61962,
+      "sha256": "d704eb0f90c2be4aabaa312d55bab133c9e7c6d8a7b615f026e43879afa64e98",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/10_EvolveTask_V0.4_S3-B_实验执行器准备与冒烟测试报告.md",
+      "size_bytes": 38546,
+      "sha256": "486c5b2783e12876cf88e207d15ad1f7b16364bb6ad513fb530d681d3d11c8ef",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/11_EvolveTask_V0.5_最小破坏式Core增量补丁实施策略研究报告.md",
+      "size_bytes": 95175,
+      "sha256": "eddbcedb2c02c2291ce2a84d94dbdf095229f9b310a419849dad0b2550a83aba",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/12_EvolveTask_V0.5.1_审查意见闭环与实施前置补充.md",
+      "size_bytes": 125902,
+      "sha256": "a03f94406af16999cbefc45e1681517719f1d00b320c0ff5f8b178caedf7bfc2",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/13_EvolveTask_EVT-PRE-01_S3-B实验执行器安全前置修复报告.md",
+      "size_bytes": 30419,
+      "sha256": "e16602801f1ffb592b5aa15c460e33dc2704f534f71d369fb8890df7b64db904",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/app-asar-context-scan.jsonl",
+      "size_bytes": 2435,
+      "sha256": "2f2c0389a168cadf26f279e45842333dff6e6b9ed55f22c406ab8dde8145e47e",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/app-asar-s2-live-scan.jsonl",
+      "size_bytes": 52186,
+      "sha256": "195992129438475e7896dbc05ff91d847bcbe49abc0b4db5865038df8795146b",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/app-server-host-context-excerpts.jsonl",
+      "size_bytes": 37565,
+      "sha256": "28c430f64e181a8590a5551ba0bc9cc057c710adb9939c0f6430e998eb397c93",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest-evt-pre-01.json",
+      "size_bytes": 11285,
+      "sha256": "9367327223b5ad3364f001b61d379f4fe69fb87ccc34292564ebc3ce8de6ae95",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest-v0.2.json",
+      "size_bytes": 3693,
+      "sha256": "367196d3f84cf0fa299840d431c99496e6542fc648209cdd1e0ff6cc52a1659e",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest-v0.3.1.json",
+      "size_bytes": 3750,
+      "sha256": "ffed815370d6eb5f9a29d2fb3ffb21475f9115951f90948e47178cb666613125",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest-v0.4-draft.json",
+      "size_bytes": 2872,
+      "sha256": "d0d21fcc4a04836979703597d449f226ab3288dbf395d3c5de5dbb51b1582b96",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest-v0.4-plugin-enhancement.json",
+      "size_bytes": 3233,
+      "sha256": "08bd65fb61bb45232ae98ef0a5189cd8561ddc4da0457b3260c9d05afe2aeda9",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest-v0.4-s2.json",
+      "size_bytes": 4341,
+      "sha256": "25ca1e13a75a1eae74f0dd13f936acc7f478c5af7c91c405dbee6dc629c26bb4",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest-v0.4-s3a.json",
+      "size_bytes": 4873,
+      "sha256": "c3418a13fe2aa41b232dfd225555bcc2b2b9a5d4b71f9a23ff6be8dc9a245888",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest-v0.4-s3b.json",
+      "size_bytes": 15900,
+      "sha256": "5dc5f7055557d7323e305af9d0d1edde262d7f0edfb7a6e0dfb386eacb076fb6",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest-v0.5.1.json",
+      "size_bytes": 10512,
+      "sha256": "4ae38c2db3e97e4dd358c839cba5f5455a6630278b6f3af884a2b9ecc0cb4595",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest-v0.5.json",
+      "size_bytes": 11173,
+      "sha256": "3b63b33ccf18848660fd9988807bb387d7ced3ee48719aa0e8c7ac6e3db69b5f",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/audit-manifest.json",
+      "size_bytes": 3516,
+      "sha256": "09ab63d931b4729216a9e0cc3814d072f6c352fc6906e2324858a07a8242cf5a",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/binary-provenance-evidence.json",
+      "size_bytes": 2851,
+      "sha256": "2706e427336f326fbae941e42e134ca08f9c153d0e1d46a4f50bd3dd08967f75",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/build-environment-evidence.json",
+      "size_bytes": 5091,
+      "sha256": "b7a83f0f66f1f7bdcb556be6fecc8fdd108f31116da3d68197096d433b2adc1a",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/codex-binary-symbol-scan.json",
+      "size_bytes": 9628,
+      "sha256": "1019f9d9847489e4265d7c9d0dc4e0cc12d2e168eba0196acd594e98a6c8eb8d",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/codex-build-provenance-scan.json",
+      "size_bytes": 19656,
+      "sha256": "0c8e684e901289e8e779e68eceda7bdecaf5b847fc99bfa80fc872db8ca9dd8a",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/codex-core-context-scan.json",
+      "size_bytes": 17550,
+      "sha256": "008ed81ea27c84183ef1fd8c23dc78615c32f05258a96c08290ddb8135f85c2e",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/codex-core-path-scan.json",
+      "size_bytes": 5931,
+      "sha256": "8db35fef1c719a5428837ab9befaf6d60e4fc18950f7366779aa227f62b81bff",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/codex-core-symbol-confirm.json",
+      "size_bytes": 4614,
+      "sha256": "6203458fef3f9f0c6e567d89c541936bd68b96cd48cab0eea1d75fa433afacec",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/codex-json-schema-generate.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/codex-rust-source-paths.json",
+      "size_bytes": 27274,
+      "sha256": "8d233e0d544d4fd0ba976d075c5f719b7154f4f47e460784cb79863e318e6c30",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/desktop-s2-asar-evidence.json",
+      "size_bytes": 1136,
+      "sha256": "1435793e2fa8ae74f7b7fa63f3cf13f23dcbc51aa84b8399ed80432706ab18b0",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/evidence/s3-b-cli-preflight-evidence.json",
+      "size_bytes": 8469,
+      "sha256": "12e3779ce5c1ae261dadac85f775d1d9970304e046f30d9dae7560fbbe6520f1",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/evidence/s3-b-execute-refusal-evidence.json",
+      "size_bytes": 461,
+      "sha256": "7bc16ce12c0652685f016847fb100ed5ba2b01aea3baabeb16b94b7cd4d23379",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/evidence/s3-b-plan-evidence.json",
+      "size_bytes": 6111,
+      "sha256": "6cd34f1044557f8580990c3a1f155c2d198494510ca4d91971c2f6269034c13d",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/evidence/s3-b-preflight-evidence.json",
+      "size_bytes": 8476,
+      "sha256": "d42c3d8ebdbfc364956957910cd9a8efcc5a1e9e7ac39a99c7890166452133b5",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/evidence/s3-b-test-results.log",
+      "size_bytes": 5019,
+      "sha256": "500b3b307c3e93b2cdc77904c4e6023550e8edbe2afeb25dd87d45f789922861",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/evidence/s3-b-unit-test-results.log",
+      "size_bytes": 2862,
+      "sha256": "f209df06280cf73be6f1ade7589cbb9ca5dd9112e12f508d8943e1929bedb9cb",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/source-clone.log",
+      "size_bytes": 4307,
+      "sha256": "50e60fb8709b1d6b56d171dbe66fabe484e32e8a689a15a2d851473f59c1457d",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/source-verification.json",
+      "size_bytes": 6654,
+      "sha256": "4f442cc7842716d22e61eb12c26afeab1e7a00cf49ea91e9e220daaf759a09b0",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/collect-core-audit-evidence.mjs",
+      "size_bytes": 14582,
+      "sha256": "c4c2c0ef2565003559ffef9aa1f4c239c1cd4f3c3e470243d7bc4b3f6dd3522f",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/generate-architecture-manifest.mjs",
+      "size_bytes": 2598,
+      "sha256": "92a58249b18c9f7f5caa76be941acc175a9bad6c9e1d53583edabaf4771e4b6e",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/generate-audit-manifest.mjs",
+      "size_bytes": 3251,
+      "sha256": "8d7df80884f97ceb079d84b88e47c0024260c7aeb8ee840e692d727ab25f6707",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/generate-v04-manifest.mjs",
+      "size_bytes": 2266,
+      "sha256": "aa2c7f1057f9d1e2b32b81218c01c88c1f130a3a4dba6880faa2feaaecbcb3ab",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/generate-v04-plugin-enhancement-manifest.mjs",
+      "size_bytes": 2700,
+      "sha256": "ea5b60b062562e67d2dc3095edf143561b93f39324f13e823bd9f520c66187b1",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/generate-v04-s2-manifest.mjs",
+      "size_bytes": 4541,
+      "sha256": "f3dfd2a066d2b7c886d4122af7abe057a4a8c601570753eca0110510f7f1de62",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/generate-v04-s3a-manifest.mjs",
+      "size_bytes": 6430,
+      "sha256": "899931dec85f6196bda20d3ee4e13f2c023cbd1e5fb9229013f67971740de8f3",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/generate-v04-s3b-manifest.mjs",
+      "size_bytes": 21165,
+      "sha256": "53e94e0f257a674df8b5cafe53021566cf13d91ef66a387b3d9d9bd2c0bfb5fc",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/generate-v05-manifest.mjs",
+      "size_bytes": 19051,
+      "sha256": "cadc18f01c30eca08b5f33900a20cf4eda6d76c45498c5f40758bc6b79ad0a94",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/generate-v051-manifest.mjs",
+      "size_bytes": 58299,
+      "sha256": "29631a8175c9f725aa84c21a0d0e34cb9dbadfdc364891ec4f76eee105f4f657",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/inspect-asar.mjs",
+      "size_bytes": 4024,
+      "sha256": "6b2aa0b689691c19bf3da16c5fb167f348c1183eadd3e226bcc29aa8a730418e",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "audits/tools/scan-binary.mjs",
+      "size_bytes": 1632,
+      "sha256": "559801797c53b2f9ea0a535f55122c929cc853865ba193be0ba8315e603ed560",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "data/evolvetask.sqlite",
+      "size_bytes": 4096,
+      "sha256": "89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "data/evolvetask.sqlite-shm",
+      "size_bytes": 32768,
+      "sha256": "bf8501696b7ad7971def26708aa45edbf683d7f72a303a8fa78abd619fffd5d9",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "data/evolvetask.sqlite-wal",
+      "size_bytes": 2191872,
+      "sha256": "64986d49a96bcdcb5f18bab639a5bcd2bdd620c5c30e9eddd91d1e8b90130b02",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "data/mcp-audit.jsonl",
+      "size_bytes": 5868,
+      "sha256": "b5dcfcc9237c3b24c159c416968c742bece90014d7b473c6261d230bffa00355",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "docs/CONFIG_CHANGES.md",
+      "size_bytes": 2366,
+      "sha256": "8f81159dc22def1c681bb55b23b1a431a11f40c84333291fa2049de89d4de04f",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "docs/DATA_MODEL.md",
+      "size_bytes": 17453,
+      "sha256": "c7962452aa440948e09dd09c01fd4ecddf632fb280f919bb55753994567c4e52",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "docs/MCP_API.md",
+      "size_bytes": 19139,
+      "sha256": "bcd397899066166eea6fc01cc576b82fb72760babe127cddf7240d58ffd66c59",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "docs/architecture/AUDIT_COMPATIBILITY.md",
+      "size_bytes": 14916,
+      "sha256": "e12c3bd317fcb22e413c8e5d6b583e6874797162d899eb6bf34b6e13e24a6c02",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "docs/architecture/CHANGELOG.md",
+      "size_bytes": 16822,
+      "sha256": "dd59a3a3c4e02eeb26fe7bc2572a40df94df02312ba1fd16b63724498eaed477",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "docs/architecture/DRAFT_V0.4_FROZEN_BASE_ELASTIC_EXECUTION.md",
+      "size_bytes": 52387,
+      "sha256": "177f2f94733d7c8636afce03e2ad193adef4cf8d062c6e9df72d6b71a055e7a9",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "docs/architecture/EXECUTION_COMPACTION_RECOVERY.md",
+      "size_bytes": 7620,
+      "sha256": "5ee441eb1d8cc5485954242563df949b3c3b018a402017f955b2b4c3d3944a6d",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "docs/architecture/NATIVE_COMPATIBILITY_PLUGIN_ENHANCEMENT.md",
+      "size_bytes": 58777,
+      "sha256": "6d643794640f63ee6d8f8465e5b661babe1619735248651a77936255d0eaf76a",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "docs/architecture/README.md",
+      "size_bytes": 7843,
+      "sha256": "5507b55dcc1926648b432b456911b6f51b1db1a746a46cc41e35533e14e90c72",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "docs/architecture/V0.4_DESIGN_EVOLUTION.md",
+      "size_bytes": 11791,
+      "sha256": "6d1d79f7a989e6f45cd6d6095dfde8c5bfc92e581382c0cc9b560bac60584229",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "evidence/config-backups/change-record.json",
+      "size_bytes": 832,
+      "sha256": "a19d647938ad46b19bccddb430e6686de9d4a22b2cd07d86571cca79cae2eb1d",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/config-backups/config.toml.before-evolvetask.20261219-193454.bak",
+      "size_bytes": 6827,
+      "sha256": "a3660994193f36fecfef27f6f3c07f6c3683fb6b49349c5097e0c29da36cd701",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/config-backups/config.toml.evolvetask.diff",
+      "size_bytes": 1410,
+      "sha256": "9455f956036ba1cd3af62e4add683eba7d222f3f505fe24f8ff52539ff504fac",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment-run-v01c.txt",
+      "size_bytes": 359,
+      "sha256": "c1e3e09d20fb221cae23bc762f96d1e5f85297ec6cc975067c3a292cdfe3bc0a",
+      "publish_disposition": "sanitized_derivative_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01/mcp-audit.jsonl",
+      "size_bytes": 6250,
+      "sha256": "eb43e7be526cda526c62d9a4b0020243a9afd74895151c2c1f92278a81d95d91",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01/mcp-responses.jsonl",
+      "size_bytes": 59616,
+      "sha256": "5202da7831c75b8a062745fdac91e8bad6cf08df7bf7fd4de0363033b92f0403",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01/project/deployment-manifest.json",
+      "size_bytes": 191,
+      "sha256": "84327b28e769796cc23602b9271ed94bcd92b4fd329d22e8e8ee8ddfad6a8c01",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01/project/healthcheck.mjs",
+      "size_bytes": 543,
+      "sha256": "48153190512a4a78220f5a1fd394d03acf2559844a1cb4f4375702fbeea4d512",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01/project/unrelated-note.txt",
+      "size_bytes": 27,
+      "sha256": "523cc31efd1271bbadb80c32123a5b7c47a77f6dda998ed9aa2b4ae353c0811a",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01/result-summary.json",
+      "size_bytes": 875,
+      "sha256": "778f9165f88d276910cd235df97637dddfdecdc2e849147a1363cd3c03901c3e",
+      "publish_disposition": "sanitized_derivative_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01/store-trace.json",
+      "size_bytes": 68088,
+      "sha256": "0b09c8750346ccb166831042888119dafdc243504f498d7d895bb7d2ebdd6360",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01/workstore.sqlite",
+      "size_bytes": 327680,
+      "sha256": "88d1f3424bcd37a4b05e4a619bd67ce43c30a041f95953125c2d3f7837618a26",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01b/mcp-audit.jsonl",
+      "size_bytes": 7045,
+      "sha256": "3db680d3d883ccd89916ab90ddb7b5ecd625c923aa037e54903b334906a2a110",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01b/mcp-responses.jsonl",
+      "size_bytes": 60646,
+      "sha256": "fdd2291cfb726e42745673cb9c217646bb676b318b60e8ef8ba6a5f4b1a5ed8d",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01b/project/deployment-manifest.json",
+      "size_bytes": 191,
+      "sha256": "84327b28e769796cc23602b9271ed94bcd92b4fd329d22e8e8ee8ddfad6a8c01",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01b/project/healthcheck.mjs",
+      "size_bytes": 543,
+      "sha256": "48153190512a4a78220f5a1fd394d03acf2559844a1cb4f4375702fbeea4d512",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01b/project/unrelated-note.txt",
+      "size_bytes": 27,
+      "sha256": "523cc31efd1271bbadb80c32123a5b7c47a77f6dda998ed9aa2b4ae353c0811a",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01b/result-summary.json",
+      "size_bytes": 2278,
+      "sha256": "afe43787df871f7740cf82fd639d5c3e64d17e44381e6e910265c286068cfbf9",
+      "publish_disposition": "sanitized_derivative_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01b/store-trace.json",
+      "size_bytes": 69435,
+      "sha256": "54e23487ec030370936fea44ffb0624052df9e8ad591be99e7d5abc3b6aeee2d",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01b/workstore.sqlite",
+      "size_bytes": 327680,
+      "sha256": "bbda52575b66d5eaf51c1008710a4a1b35fe6762997cdbebb816250bac7f3994",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01c/mcp-audit.jsonl",
+      "size_bytes": 7027,
+      "sha256": "e8ef73fa5b55870bf69e9371f016277390d7d8c3deee6782881fd6e0d170398b",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01c/mcp-responses.jsonl",
+      "size_bytes": 60646,
+      "sha256": "ce0fe9783975cec46809fd30e1d35d966ca21271cd8cc09efd0615ad0c9a346a",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01c/project/deployment-manifest.json",
+      "size_bytes": 191,
+      "sha256": "84327b28e769796cc23602b9271ed94bcd92b4fd329d22e8e8ee8ddfad6a8c01",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01c/project/healthcheck.mjs",
+      "size_bytes": 543,
+      "sha256": "48153190512a4a78220f5a1fd394d03acf2559844a1cb4f4375702fbeea4d512",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01c/project/unrelated-note.txt",
+      "size_bytes": 27,
+      "sha256": "523cc31efd1271bbadb80c32123a5b7c47a77f6dda998ed9aa2b4ae353c0811a",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01c/result-summary.json",
+      "size_bytes": 2277,
+      "sha256": "6a4bffe5faab7a55be1754834d8b1223a9d453280053b223f29dd4250a1c9542",
+      "publish_disposition": "sanitized_derivative_only"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01c/store-trace.json",
+      "size_bytes": 69435,
+      "sha256": "d1a8e2cbd88e46612fde1b0daaa99ba23d3f515aa650b21272add6292146a54f",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/experiment/2026-12-19-v01c/workstore.sqlite",
+      "size_bytes": 327680,
+      "sha256": "5d375947da21175bba324d2b9041e86a1eb51b077f2e8b9803b631e6e468e3d8",
+      "publish_disposition": "private_excluded"
+    },
+    {
+      "path": "evidence/test-run-v0.1.txt",
+      "size_bytes": 2310,
+      "sha256": "058c77d69ae141ff89368c2248e315cee077df0f3277f0d8f0b8f9ab4c008df3",
+      "publish_disposition": "sanitized_derivative_only"
+    },
+    {
+      "path": "experiments/s3-b/README.md",
+      "size_bytes": 2789,
+      "sha256": "6304199e8fa37759f1fa4fc8487efe937d7b99cc6ec313f5d52b5693715de0d3",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "experiments/s3-b/config.toml.template",
+      "size_bytes": 664,
+      "sha256": "bf61daca10b699834a46faec6d692b6c01e70b954a9be51be421ab00bdb94cac",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "experiments/s3-b/execution-authorization.schema.json",
+      "size_bytes": 1582,
+      "sha256": "cd9589ff3cbfefe264141906b48779a889f9e764a61f8e935fdfaeeda58f5234",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "fixtures/s3-b-local-lab/README.md",
+      "size_bytes": 499,
+      "sha256": "d924787b9fb73d05b91f598860db30b70970b74c12b4a9dc86d6b6d113f958f6",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "fixtures/s3-b-local-lab/workspace/.agents/plugins/marketplace.json",
+      "size_bytes": 430,
+      "sha256": "55e34a68baa951b2f43a1f09c40178bed195e82ad031ee03d15b941654264094",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "fixtures/s3-b-local-lab/workspace/s3-lab-evolvetask/.codex-plugin/plugin.json",
+      "size_bytes": 889,
+      "sha256": "20b89c594a2707689fe8f3f2cea262096238f2bda796ad3c2fe3c85cf74162a3",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "fixtures/s3-b-local-lab/workspace/s3-lab-evolvetask/.mcp.json",
+      "size_bytes": 391,
+      "sha256": "9067a03d5471fff8df36bf7304459c080a002ed3029b75f2dcbb8d922defd1a0",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "fixtures/s3-b-local-lab/workspace/s3-lab-evolvetask/hooks/context-hook.mjs",
+      "size_bytes": 1301,
+      "sha256": "d5ba1622ad10adc8aeeef545ef064b37b194ec410b717c079df07743c2be2d90",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "fixtures/s3-b-local-lab/workspace/s3-lab-evolvetask/hooks/hooks.json",
+      "size_bytes": 404,
+      "sha256": "e397ba47b5d83b69cd27739c6f5936399efe48da2146f7991f36e656032dc036",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "fixtures/s3-b-local-lab/workspace/s3-lab-evolvetask/mcp/server.mjs",
+      "size_bytes": 3078,
+      "sha256": "3a5f21824c51c08934d8d1ea6f5ae421da416480e1549d3c88ee8c1aea542ea6",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "fixtures/s3-b-local-lab/workspace/s3-lab-evolvetask/skills/s3-lab-fixture-skill/SKILL.md",
+      "size_bytes": 423,
+      "sha256": "8b456315f38f8ee618f7127c5f98bf98b5c7e133ea8e42e917601b7053b66e08",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "fixtures/s3-b-process-tree-worker.mjs",
+      "size_bytes": 1487,
+      "sha256": "c784cdda6ca2bcb4c1ad7f0c00bf455bd0d0278a760882f7d767c854877e5b8d",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "fixtures/s3-b-test-rpc-server.mjs",
+      "size_bytes": 5321,
+      "sha256": "35124f4b6668ca52ea2cc8fdf14590285ab4403abe51de19f258bd4d8cc37f91",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "package.json",
+      "size_bytes": 622,
+      "sha256": "09ea5e5a4960190f9b8dc2ca189b315b788c7186ef9b02f2b50d09b0d129e96b",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "scripts/run-acceptance-experiment.mjs",
+      "size_bytes": 22587,
+      "sha256": "02cbc1a0fd2fd23cf73cd231c2d06b88d83b15b709f99ab2e66ffad0637e2d03",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "scripts/s3-b/common.mjs",
+      "size_bytes": 24619,
+      "sha256": "b463630883209ddb1420a01e60e5257d005912c3b8b02a5291452893be536374",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "scripts/s3-b/fixture-smoke.mjs",
+      "size_bytes": 37686,
+      "sha256": "dfe79a82fb43b906ad85d6710477da4e90ad81818e6003b092ad5f9e0a4bf4a2",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "scripts/s3-b/journal-recovery.mjs",
+      "size_bytes": 73421,
+      "sha256": "fbb6bd09222b0059f2b22973959bb6c0fbd286bed1bbddd62c423001707b4aa8",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "scripts/s3-b/mock-provider.mjs",
+      "size_bytes": 35249,
+      "sha256": "bee0cf5603a7c6e025ccb0307b2cd7d0c7232e3b34ff91385516c3cc5c98eef5",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "scripts/s3-b/owned-root.mjs",
+      "size_bytes": 18248,
+      "sha256": "38b9b87f225bc007011049d5e1315c4b794b7085f9072ef609a4d7b48ac29344",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "scripts/s3-b/process-tree.mjs",
+      "size_bytes": 68543,
+      "sha256": "cc43284934c740bb14c187b6c9998ccb8e6c9fdcf45188f9bce284f3c704fb2b",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "scripts/s3-b/rpc-client.mjs",
+      "size_bytes": 36937,
+      "sha256": "d2f4d9e85de649a52a69dbaa17a920395b1885db0cfd4169063fb7f4ab16c1b3",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "scripts/s3-isolation-experiment.mjs",
+      "size_bytes": 48771,
+      "sha256": "5cacc3379510acbc2e3ed052954a51c342613e6fa625f7addf8be2e128d5790e",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "src/cli.mjs",
+      "size_bytes": 4036,
+      "sha256": "f950861624263d22b2ddb925bcd95cfcfa9ac8fc8ce2b3da0dc596c5edb4fad6",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "src/constants.mjs",
+      "size_bytes": 1803,
+      "sha256": "11d9bff10395490211eb971bbec4594bb3053057fb35e7a8699627abfb772f37",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "src/context-broker.mjs",
+      "size_bytes": 23874,
+      "sha256": "a3faf7c91e1ffac92e3b5763d5c3c2d8362f6bde28cad7395a53495f93f0cb17",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "src/db.mjs",
+      "size_bytes": 13322,
+      "sha256": "741162146f3deac728f43d6a8f79f1366c36446a6739fa5cfe0b9e957155a190",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "src/errors.mjs",
+      "size_bytes": 702,
+      "sha256": "540d9b3d152e6a9db967c179a7e0a817fe885ba5761e7e60ad3c650639da85e8",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "src/mcp-client.mjs",
+      "size_bytes": 3661,
+      "sha256": "0b2d00f3e30d245993d07c8844b0188ea4378808f61cbdd39d66080735bc0d7b",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "src/mcp-schema.mjs",
+      "size_bytes": 10429,
+      "sha256": "35fd6b6a6089d05cba8d2105a8a3042c7ba4aa54a411b83e757f2d4c663782dd",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "src/mcp-server.mjs",
+      "size_bytes": 5950,
+      "sha256": "d5469f119659d59289306fd62e73e3fbe3d5765937d47bfe30d4b8234a7c9e4b",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "src/service.mjs",
+      "size_bytes": 80194,
+      "sha256": "6f4497fcac4ece1a123a7e1ffdef1393356bd48e3211390947f004f77cbda0e4",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "src/util.mjs",
+      "size_bytes": 5155,
+      "sha256": "29a43c16d7b1702a18688393c7f3421bff061014871b323d77045f0e992288c3",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/acceptance.test.mjs",
+      "size_bytes": 18884,
+      "sha256": "42155e1e200259cd03f3dfdf030bc85f939f33b7166c10159b0ccd6bd3bdc07a",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/context-broker.test.mjs",
+      "size_bytes": 15758,
+      "sha256": "fe874728addccd66fefe3deb0f1c8d305c279e3394c849c6a703aa707cd3856e",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/mcp.test.mjs",
+      "size_bytes": 9937,
+      "sha256": "8df6334f2db6e04ca59abe837b7f8715f90365c8525f17e53d7b7db71c3d214f",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/s3b-authorization-zero-side-effect.test.mjs",
+      "size_bytes": 11904,
+      "sha256": "ae10987cdca5ac02ac211f79b4ff0bfab124fb5997c6bc785a18c08a8bd8dc67",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/s3b-fixture-preflight.test.mjs",
+      "size_bytes": 20442,
+      "sha256": "21d7151bfbde17962f10eb1dd671506030315680ec7c1cf22dddfef0f33821c0",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/s3b-journal-recovery.test.mjs",
+      "size_bytes": 26816,
+      "sha256": "0d3769722bc7eb83cf5f393a32569e5a52077cf10f7047205014fd946cbab36b",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/s3b-mock-provider.test.mjs",
+      "size_bytes": 21593,
+      "sha256": "0028322b57bc7fd9fb54b21422ce7560384aa6d8550263061d1d5013e54b5a19",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/s3b-ownership.test.mjs",
+      "size_bytes": 10573,
+      "sha256": "fb80ca2a65b4eaa57cde9e65e354eede9c987faa2efde4c06763f08928e639ba",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/s3b-process-tree.test.mjs",
+      "size_bytes": 24496,
+      "sha256": "9d8372d5f3f94111d91e35bb72698fa0b721f9b1f2568d9265fd010782737097",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/s3b-recovery-cli.test.mjs",
+      "size_bytes": 21376,
+      "sha256": "e7afec483bdbfa96795dd87c28599ae863a82df0281d6429de4324f1911e11a7",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/s3b-rpc.test.mjs",
+      "size_bytes": 15648,
+      "sha256": "29528425f37f3fa24056be88fa3ed190e09842319810c4c4f3469b7193a2ea9d",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/test-helpers.mjs",
+      "size_bytes": 6917,
+      "sha256": "a2480f84aa7aea8179fc9a6aa61fb1c0a46f164110857c70faaaa6fa38eef4e6",
+      "publish_disposition": "private_reference_only"
+    },
+    {
+      "path": "tests/workstore.test.mjs",
+      "size_bytes": 18394,
+      "sha256": "b18b34eb610c0d53754805de3f1bb426c13ae3781386daec4f3269af34c1639a",
+      "publish_disposition": "private_reference_only"
+    }
+  ]
+}

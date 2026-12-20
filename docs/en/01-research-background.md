@@ -1,0 +1,55 @@
+# 01. Research Background
+
+> **Chapter status.** Background and problem framing synthesized from public evidence records E01–E06 and the sanitized Phase 1 corpus. This chapter describes the motivation and research boundary. It does not claim that a proposed mechanism has been implemented or that measured benefits exist. This is an independent research project, not an official OpenAI or Codex project.
+
+## 1.1 From a single response to an engineering lifecycle
+
+Long-horizon agent work differs from a short prompt-response exchange in both duration and structure. A task may require many model samplings, asynchronous tool calls, file reads and edits, tests, retries, user corrections, context compaction, and resumption after an interruption. The pinned Codex source audit confirmed that a single turn can contain multiple samplings and tool round trips, while an external task may span multiple turns and recovery events. A task life cycle therefore cannot be inferred reliably from one turn identifier, and task-level state needs its own explicit representation. These are source-audit observations and design requirements, not claims about an implemented native task controller.[E03](../../evidence/en/E03-core-source-audit.md) EV-004
+
+In tool-dense tasks, durable output is produced through the interaction of prompt context, tool results, files, test runs, and human decisions. Some information is authoritative project state, such as goals, constraints, accepted decisions, and completed results. Other information is execution residue, such as exploratory reads, transient error output, retries, and tool diagnostics. These two kinds of information have different authority, mutation rules, retention needs, and compression permissions. Treating all accumulated material as one undifferentiated conversation history makes lifecycle policy difficult to express and audit.[E03](../../evidence/en/E03-core-source-audit.md) EV-015 EV-016
+
+The research objective is not only to make models more capable or context windows larger. It is to make long-horizon AI work persistent, recoverable, verifiable, and economically sustainable. That objective implies engineering questions about state ownership, stable context assembly, evidence reuse, recovery semantics, observability, and cost accounting in addition to model quality.
+
+## 1.2 What the audited corpus actually establishes
+
+The corpus contains three distinct kinds of evidence, and they should not be treated as interchangeable.
+
+- **Local prototype behavior.** The external EvolveTask prototype implements a SQLite WorkStore, task-state projection, idempotent result submission, evidence validation, task-local file maps, 10 MCP tools, and P0–P4 context assembly with on-demand expansion. A local two-Round MCP acceptance run passed in the final sample, while the earlier `v01` assertion failure remains preserved. The prototype is useful as a persistence and recovery reference, but it does not modify Codex Core and does not prove that a real model received any assembled context.[E01](../../evidence/en/E01-acceptance-experiment.md) EV-001 EV-021 EV-022 EV-023
+- **Pinned-source and local-test evidence.** The Core audit pins upstream tag `rust-v0.171.0-alpha.13.2` to commit `ad9d659a8491fc5169a00dcf7b7e6ca8a87adf69` and tree `9d0164b9e553af39704d2700bf3cc0c826a688ba`. It records source-level boundaries for history normalization, model request assembly, tool call/output pairing, compaction, rollout recovery, and token accounting. The installed desktop binary reports the same version string and has compatible local metadata, but bit-for-bit build provenance remains `UNVERIFIED`. No Core build or patch was performed.[E03](../../evidence/en/E03-core-source-audit.md) EV-003 EV-004
+- **Current local verification.** The independent release rerun reports 109/109 full tests and 88/88 S3-B-focused tests, with no Node-reported failures and Node-reported `skipped=0`. The full suite prints a symlink `EPERM` diagnostic, so that internal symlink sub-assertion was not executed while its enclosing path-safety test passed. A real Codex host was not started, no real model request was sent, and the authorization gate still stops preparation execution at `BLOCKED_BY_PRECONDITION`.[E02](../../evidence/en/E02-test-baseline.md) [E04](../../evidence/en/E04-s3b-safety-boundary.md) EV-014 EV-036
+
+The strongest claim supported by the corpus is therefore narrow. An external persistence prototype works in local tests, relevant Core mechanisms and risks have been identified in a fixed source snapshot, and local safety components have their own test coverage. The corpus does **not** contain a completed real-Codex long-horizon experiment, a reproducible Core patch, measured recovery accuracy, or a real provider billing and cache dataset.[E06](../../evidence/en/E06-quantitative-gap.md) EV-006 EV-007 EV-012
+
+## 1.3 Engineering pressures specific to long-horizon, strongly coupled work
+
+Five coupled pressures motivate the research.
+
+1. **Context accumulation and compression loss.** Tool output, code, logs, and repeated diagnostics continuously enter model-visible history. Native compaction can reduce active history, but the audited source exposes several independent compaction routes and state replacement paths. Without task-aware authority boundaries and stable evidence references, a compacted summary could omit, rewrite, or bury constraints and completed work. The source audit confirms structural risk. The magnitude of real information loss has not been measured.[E03](../../evidence/en/E03-core-source-audit.md) [E05](../../evidence/en/E05-compaction-consistency-risk.md) EV-004 EV-013
+2. **Variable prefix-cache economics.** Stable request prefixes are relevant to cache reuse, but a prompt cache key alone does not demonstrate a hit. Appending dialogue before a work boundary shifts later content, closing a Round changes active work, and compaction or resume can replace prior history. The audit identifies these prefix sensitivities as source-based reasoning and explicit experimental risks. Actual cached and uncached token counts remain absent.[E03](../../evidence/en/E03-core-source-audit.md) [E06](../../evidence/en/E06-quantitative-gap.md) EV-004
+3. **Repeated reading and verification.** A resumed or compressed agent may not be able to distinguish an already verified artifact from an unverified claim. It may reread the same files, repeat tests, or reconstruct prior decisions from partial summaries. This is a plausible failure mode, not a measured frequency in the corpus. No repeated-read, repeated-verification, or duplicate-work dataset exists.[E06](../../evidence/en/E06-quantitative-gap.md) EV-016
+4. **State continuity across execution boundaries.** Work must remain intelligible across ordinary turns, model-initiated compaction, manual compaction, background compaction, token-budget reset, resume, fork, and process failure. The external prototype demonstrates local persistence across Rounds, while the Core audit finds that live history publication, rollout durability, metadata, and SQLite projection are distinct paths. Recovery behavior across those layers is not yet verified end to end.[E01](../../evidence/en/E01-acceptance-experiment.md) [E03](../../evidence/en/E03-core-source-audit.md) [E05](../../evidence/en/E05-compaction-consistency-risk.md) EV-004 EV-012 EV-013
+5. **Evidence reuse and delivery integrity.** A tool return or database write proves that an external component recorded or returned data. It does not prove which items were actually assembled into a later model request, whether the model used them, or whether the final deliverable matches the preserved evidence. WorkStore state, context projection, MCP transport, and model-visible request must be observed as separate planes.[E03](../../evidence/en/E03-core-source-audit.md) EV-004
+
+## 1.4 Research hypotheses and questions
+
+The following hypotheses organize the rest of the study. They are design hypotheses to be tested, not established results.
+
+- **H1 — Context is not the only state store.** Authoritative project and task state should remain outside the volatile model context and be projected only as needed.
+- **H2 — Stable task inputs and dynamic execution material need different compression rules.** Stable goals, constraints, accepted decisions, and verified results should not be overwritten or forgotten because transient tool history is compressed.
+- **H3 — Completed work should be reusable through evidence.** An artifact or validation result should be reusable only with provenance, scope, version, and invalidation conditions.
+- **H4 — Recovery should start from structured state.** Resume should reconcile durable task state, checkpoint identity, pending effects, and actual evidence before continuing.
+- **H5 — Long-horizon economics need request-level observability.** Meaningful cost analysis requires provider-reported cached input, uncached input, output, retries, and pricing definitions rather than aggregate intuition.
+
+Five questions guide the study. First, which state must be preserved independently of the active context? Second, how can stable and elastic context be separated without breaking native agent execution? Third, what evidence is sufficient to reuse a completed result? Fourth, how should a system prove that recovery and delivery match durable state? Fifth, how should lifecycle changes be evaluated for both quality and cumulative cost? The architecture and experimental chapters develop these questions. This chapter does not presume their answers.[E06](../../evidence/en/E06-quantitative-gap.md) EV-015 EV-016 EV-017
+
+## 1.5 Evidence conventions and scope boundaries
+
+Throughout this repository, evidence labels are deliberately conservative.
+
+- `OBSERVED` records a directly observed artifact or local command outcome.
+- `SOURCE_VERIFIED` records a fact confirmed in the pinned source snapshot, not a runtime result.
+- `IMPLEMENTED`, `UNIT_TESTED`, `SMOKE_TESTED`, and `RUNTIME_VERIFIED` describe only the artifact and platform named by their evidence record.
+- `DESIGN_ONLY` marks an architecture, policy, or proposed invariant that has not been implemented or run.
+- `UNVERIFIED` and `BLOCKED_BY_PRECONDITION` prevent a design or partial local result from being promoted into an end-to-end claim.[E06](../../evidence/en/E06-quantitative-gap.md) [Status matrix](../../research/en/00_STATUS_MATRIX.md)
+
+The study is bounded by four evidence gaps. First, there is no real multi-hour or multi-day Codex task result. Second, no Core patch has been implemented or built in an isolated test binary. Third, no raw provider bill, cached-token record, or A/B cost measurement exists. Fourth, the installed binary's construction from the public commit is not independently proven. Consequently, later chapters present architecture and experiment plans separately from observed evidence and never treat one as the other.[E03](../../evidence/en/E03-core-source-audit.md) [E06](../../evidence/en/E06-quantitative-gap.md) EV-003 EV-014
